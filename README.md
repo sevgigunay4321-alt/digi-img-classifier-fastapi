@@ -1,15 +1,16 @@
+
 # digi-img-classifier-fastapi
 
-FastAPI ve Docker Compose ile hazırlanmış görüntü sınıflandırma çıkarım servisi.
+Image classification inference service built with FastAPI and Docker Compose.
 
-## Yapı
+## Structure
 
-- `app/main.py`: `/health` ve `POST /predict` uç noktaları (PIL ile görüntü okuma ve çıkarım iskeleti)
-- `Dockerfile`: Servis imajı tanımı[cite: 1]
-- `docker-compose.yml`: `linux/arm64` platformu ve `7001` port eşlemesi[cite: 1]
-- `requirements.txt`: Gerekli Python paketleri[cite: 1]
+- `app/main.py`: `/health` and `POST /predict` endpoints (PIL image loading and inference stub)
+- `Dockerfile`: Container image definition
+- `docker-compose.yml`: `linux/arm64` platform configuration and port `7001` mapping
+- `requirements.txt`: Python dependencies
 
-## Çalıştırma
+## Run
 
 ```bash
 docker compose up --build
