@@ -2,6 +2,8 @@ import io
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image
 
+from app.model import classify
+
 app = FastAPI(title="Image Classifier API")
 
 
@@ -11,20 +13,19 @@ def health():
 
 
 @app.post("/predict")
-async def predict(file: UploadFile = File(...)):
+def predict(file: UploadFile = File(...)):
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="Lütfen geçerli bir görüntü yükleyin.")
 
-    raw_bytes = await file.read()
+    raw_bytes = file.file.read()
     try:
         image = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
     except Exception as exc:
         raise HTTPException(status_code=400, detail="Görüntü okunamadı.") from exc
 
-    width, height = image.size
+    label, confidence = classify(image)
     return {
         "filename": file.filename,
-        "size": {"width": width, "height": height},
-        "prediction": "placeholder_class",
-        "confidence": 0.0,
+        "prediction": label,
+        "confidence": confidence,
     }

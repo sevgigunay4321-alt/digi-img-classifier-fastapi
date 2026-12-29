@@ -1,16 +1,25 @@
-
 # digi-img-classifier-fastapi
 
-Image classification inference service built with FastAPI and Docker Compose.
+Google Colab'da eğitilen ResNet50 tabanlı görüntü sınıflandırma modelini FastAPI ile sunar.
+Sınıflar: `airplane`, `face`, `motorcycle`.
 
-## Structure
+## Çalıştırma
 
-- `app/main.py`: `/health` and `POST /predict` endpoints (PIL image loading and inference stub)
-- `Dockerfile`: Container image definition
-- `docker-compose.yml`: `linux/arm64` platform configuration and port `7001` mapping
-- `requirements.txt`: Python dependencies
-
-## Run
+Eğitilen ağırlık dosyası `model/detector.pth` konumunda olmalıdır.
 
 ```bash
-docker compose up --build
+docker-compose up
+```
+
+Servis `http://localhost:7001`, deneme arayüzü `http://localhost:7001/docs` adresindedir.
+İmaj `linux/arm64` (Apple Silicon) için yapılandırılmıştır.
+
+## Kullanım
+
+```bash
+curl -F "file=@ornek.jpg" http://localhost:7001/predict
+```
+
+```json
+{"filename": "ornek.jpg", "prediction": "airplane", "confidence": 0.99}
+```
